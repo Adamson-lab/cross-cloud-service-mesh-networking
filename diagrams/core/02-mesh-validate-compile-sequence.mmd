@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Eng as Engineer or CI
+    participant CLI as meshctl.cli
+    participant Ledger as MeshAuditLedger
+    participant Gen as generated/
+
+    Eng->>CLI: validate mesh-services/*.yaml
+    alt Invalid SPIFFE ID, mTLS mode, bounds, or weight sum != 100
+        CLI-->>Eng: exit 1 with validation errors
+    else Valid cross-cloud mesh service bindings
+        CLI->>Gen: write sorted tfvars.json and envoy.json
+        CLI->>Ledger: append(compiled_mesh_service)
+        Ledger-->>CLI: verified entry_hash
+        CLI-->>Eng: exit 0 with compilation summary
+    end

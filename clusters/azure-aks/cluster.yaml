@@ -1,0 +1,5 @@
+cluster_id: azure-aks
+provider: azure
+region: westeurope
+network_name: mesh-network-azure
+east_west_gateway_port: 15443

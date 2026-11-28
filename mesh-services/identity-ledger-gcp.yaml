@@ -1,0 +1,10 @@
+service_id: identity-ledger
+namespace: identity
+cluster: gcp-gke
+spiffe_id: spiffe://mesh.internal.global/ns/identity/sa/identity-ledger
+mtls_mode: STRICT
+traffic_weight: 30
+timeout_ms: 1500
+retry_attempts: 2
+locality_region: us-central1
+owner_team: iam-platform

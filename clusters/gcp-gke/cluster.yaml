@@ -1,0 +1,5 @@
+cluster_id: gcp-gke
+provider: gcp
+region: us-central1
+network_name: mesh-network-gcp
+east_west_gateway_port: 15443

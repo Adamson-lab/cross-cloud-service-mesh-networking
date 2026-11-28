@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph GovernancePlane["Config, Schema, and Policy"]
+        Cfg["config/mesh_defaults.json"]
+        Schema["schema/mesh_service.schema.json"]
+        Doc["scripts/doctor.py"]
+        Rego["policies/service_mesh.rego"]
+    end
+
+    subgraph TerraformPlane["Terraform Modules and Stack"]
+        CpMod["infra/modules/mesh-control-plane"]
+        EwMod["infra/modules/east-west-gateway"]
+        SpiffeMod["infra/modules/spiffe-trust-bundle"]
+        Stack["infra/stacks/cross-cloud-mesh"]
+        CpMod --> Stack
+        EwMod --> Stack
+        SpiffeMod --> Stack
+    end
+
+    Doc --> Cfg
+    Doc --> Schema
+    Rego -.->|"Policy rule reference"| CpMod

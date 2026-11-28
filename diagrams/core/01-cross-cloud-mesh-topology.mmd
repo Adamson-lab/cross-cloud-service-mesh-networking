@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph Clusters["Multi-Cloud Kubernetes Clusters"]
+        AWS["aws-eks (us-east-1)"]
+        Azure["azure-aks (westeurope)"]
+        GCP["gcp-gke (us-central1)"]
+    end
+
+    subgraph MeshControl["Mesh Manifest Validation and Compiler"]
+        Manifests["mesh-services/*.yaml"]
+        CLI["meshctl.cli"]
+        Ledger["MeshAuditLedger"]
+        Manifests --> CLI
+        CLI --> Ledger
+    end
+
+    subgraph CompiledPlanes["Terraform and Envoy Artifacts"]
+        TfVars["generated/<cluster>/*.tfvars.json"]
+        Envoy["generated/envoy-bootstrap/*.envoy.json"]
+        Mods["infra/modules/* & infra/stacks/cross-cloud-mesh"]
+        CLI --> TfVars
+        CLI --> Envoy
+        TfVars --> Mods
+    end
+
+    AWS ---|"mTLS :15443"| Azure
+    Azure ---|"mTLS :15443"| GCP
+    GCP ---|"mTLS :15443"| AWS

@@ -1,0 +1,4 @@
+flowchart LR
+    PeerCert["Verified Peer SPIFFE ID"] --> Authz{"AuthorizationPolicy Check"}
+    Authz -->|Allow| Forward["Forward to Upstream App"]
+    Authz -->|Deny| Reject["HTTP 403 / RBAC Access Denied"]

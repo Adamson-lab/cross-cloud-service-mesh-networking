@@ -1,0 +1,4 @@
+flowchart TB
+    Caller["Client Envoy"] -->|"50%"| AWS["aws-eks (us-east-1)"]
+    Caller -->|"30%"| Azure["azure-aks (westeurope)"]
+    Caller -->|"20%"| GCP["gcp-gke (us-central1)"]

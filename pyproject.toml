@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshctl"
+version = "0.1.0"
+description = "Cross-cloud service mesh manifest validator, locality/mTLS policy engine, Envoy and Terraform artifact compiler, and audit ledger"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+meshctl = "meshctl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

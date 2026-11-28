@@ -1,0 +1,3 @@
+flowchart LR
+    ClientPod["Client Pod + Envoy"] -->|"mTLS SNI: outbound_.8443_._.payments.global"| EW["East-West Gateway :15443"]
+    EW -->|"AUTO_PASSTHROUGH mTLS"| ServerPod["Remote Server Pod + Envoy"]

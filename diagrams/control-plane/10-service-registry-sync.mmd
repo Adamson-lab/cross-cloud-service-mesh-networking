@@ -1,0 +1,3 @@
+flowchart LR
+    K8sSvc["Kubernetes Services"] --> Registry["Unified Service Registry"]
+    Registry --> GlobalHost["*.global DNS & xDS Clusters"]

@@ -1,0 +1,7 @@
+sequenceDiagram
+    participant Pod as Workload Sidecar
+    participant Agent as SDS / Node Agent
+    participant CA as Mesh Control Plane CA
+    Pod->>Agent: Request X.509 SVID via SDS
+    Agent->>CA: Sign CSR for spiffe://mesh.internal.global/...
+    CA-->>Pod: Short-lived X.509 SVID

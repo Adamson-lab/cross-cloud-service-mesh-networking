@@ -1,0 +1,6 @@
+flowchart LR
+    Call["RPC Request"] --> Timeout{"timeout_ms elapsed?"}
+    Timeout -->|No| Resp["200 OK"]
+    Timeout -->|Yes| Retry{"retry_attempts left?"}
+    Retry -->|Yes| Call
+    Retry -->|No| Fail["504 Gateway Timeout"]

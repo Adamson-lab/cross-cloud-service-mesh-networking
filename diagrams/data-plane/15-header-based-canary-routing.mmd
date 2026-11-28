@@ -1,0 +1,4 @@
+flowchart LR
+    Req["Incoming Request"] --> Header{"x-canary: true?"}
+    Header -->|Yes| Canary["Canary Cluster Subset"]
+    Header -->|No| Baseline["Weighted Multi-Cloud Pool"]

@@ -1,0 +1,8 @@
+flowchart LR
+    Yaml["mesh-services/*.yaml"] --> Parser["parse_mesh_yaml"]
+    Parser --> Validator["validate_mesh_service"]
+    Validator --> WeightCheck["validate_service_weight_totals"]
+    WeightCheck --> Compiler["compile_mesh"]
+    Compiler --> Tf["generated/<cluster>/*.tfvars.json"]
+    Compiler --> Envoy["generated/envoy-bootstrap/*.envoy.json"]
+    Compiler --> Ledger["MeshAuditLedger"]

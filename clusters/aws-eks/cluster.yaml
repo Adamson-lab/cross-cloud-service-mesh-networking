@@ -1,0 +1,5 @@
+cluster_id: aws-eks
+provider: aws
+region: us-east-1
+network_name: mesh-network-aws
+east_west_gateway_port: 15443

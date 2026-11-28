@@ -1,0 +1,5 @@
+sequenceDiagram
+    participant App as App Container
+    participant DNS as Envoy DNS Proxy
+    App->>DNS: Resolve payments-api.payments.global
+    DNS-->>App: Return synthesized VIP 240.240.0.10

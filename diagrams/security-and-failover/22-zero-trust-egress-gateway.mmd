@@ -1,0 +1,3 @@
+flowchart LR
+    MeshPod["Mesh Workload"] -->|"mTLS"| EgressGW["Dedicated Egress Gateway"]
+    EgressGW -->|"TLS + SNI Inspection"| ExternalAPI["External Partner API"]

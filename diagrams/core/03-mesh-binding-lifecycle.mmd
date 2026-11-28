@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Defined
+    Defined --> Validated: validate_mesh_service() & weight sum == 100
+    Defined --> Rejected: schema, SPIFFE, or weight sum check fails
+    Validated --> Compiled: compile_mesh() writes tfvars & envoy JSON
+    Compiled --> Audited: MeshAuditLedger.verify() ok
+    Rejected --> [*]
+    Audited --> [*]

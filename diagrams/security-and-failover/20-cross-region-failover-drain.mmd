@@ -1,0 +1,3 @@
+flowchart TB
+    Primary["aws-eks (Unhealthy / Drained)"] -.->|"Failover spill"| Secondary["azure-aks (Healthy)"]
+    Secondary -.->|"Secondary spill"| Tertiary["gcp-gke (Healthy)"]

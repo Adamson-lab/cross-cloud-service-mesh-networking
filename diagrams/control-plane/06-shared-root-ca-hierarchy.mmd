@@ -1,0 +1,4 @@
+flowchart TD
+    RootCA["Shared Offline Root CA"] --> AwsCA["AWS EKS Intermediate CA"]
+    RootCA --> AzCA["Azure AKS Intermediate CA"]
+    RootCA --> GcpCA["GCP GKE Intermediate CA"]

@@ -1,0 +1,4 @@
+stateDiagram-v2
+    [*] --> Healthy
+    Healthy --> Ejected: Consecutive 5xx errors exceed threshold
+    Ejected --> Healthy: Base ejection timer expires

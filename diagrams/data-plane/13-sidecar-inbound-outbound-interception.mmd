@@ -1,0 +1,3 @@
+flowchart LR
+    App["App Container"] -->|"localhost outbound"| OutEnvoy["Envoy Outbound Listener"]
+    InEnvoy["Envoy Inbound Listener"] -->|"localhost inbound"| App

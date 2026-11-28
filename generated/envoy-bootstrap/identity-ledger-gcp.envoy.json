@@ -1,0 +1,9 @@
+{
+  "cluster_name": "outbound|8443||identity-ledger.identity.global",
+  "connect_timeout_ms": 1500,
+  "locality": "us-central1",
+  "mtls_mode": "STRICT",
+  "retry_attempts": 2,
+  "spiffe_san": "spiffe://mesh.internal.global/ns/identity/sa/identity-ledger",
+  "weight": 30
+}

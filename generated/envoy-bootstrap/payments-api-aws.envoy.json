@@ -1,0 +1,9 @@
+{
+  "cluster_name": "outbound|8443||payments-api.payments.global",
+  "connect_timeout_ms": 2500,
+  "locality": "us-east-1",
+  "mtls_mode": "STRICT",
+  "retry_attempts": 3,
+  "spiffe_san": "spiffe://mesh.internal.global/ns/payments/sa/payments-api",
+  "weight": 50
+}

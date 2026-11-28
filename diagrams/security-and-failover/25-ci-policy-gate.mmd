@@ -1,0 +1,5 @@
+flowchart LR
+    PR["Pull Request"] --> Doctor["scripts/doctor.py"]
+    Doctor --> Validate["meshctl.cli validate"]
+    Validate --> Compile["meshctl.cli compile"]
+    Compile --> UnitTests["unittest suite"]

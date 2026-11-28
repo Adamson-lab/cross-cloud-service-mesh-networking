@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant Client as Client Envoy
+    participant Server as Server Envoy
+    Client->>Server: TLS ClientHello + Client SVID
+    Server-->>Client: TLS ServerHello + Server SVID
+    Note over Client,Server: Verify trust domain mesh.internal.global

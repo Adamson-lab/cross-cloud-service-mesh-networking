@@ -1,0 +1,5 @@
+flowchart LR
+    Group["Group by (namespace, service_id)"] --> Sum["Sum traffic_weight"]
+    Sum --> Check{"Sum == 100?"}
+    Check -->|Yes| Pass["Pass Validation"]
+    Check -->|No| Fail["Fail Validation (Exit 1)"]
